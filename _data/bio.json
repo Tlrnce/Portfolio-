@@ -1,0 +1,89 @@
+{
+  "basics": {
+    "name": "Drew Justin A. Bantan",
+    "label": "Computer Engineering Student",
+    "picture": "img/profile-placeholder.svg",
+    "email": "drwjstnn@gmail.com",
+    "website": "https://GITHUB_USERNAME.github.io",
+    "summary": "I'm a computer engineering student from Mawab, Davao de Oro, with a hands-on love for building things from the ground up. My coursework in Java programming, discrete mathematics, and physics gives me a solid foundation, but I learn best by tinkering, whether that's configuring networks, working with hardware, or hosting and modding game servers. One of my ongoing projects is LuminosShaders, a Minecraft shader pack I'm building from scratch to explore real-time graphics and rendering. I'm always looking for new challenges where software meets hardware.",
+    "location": {
+      "city": "Davao City",
+      "region": "Davao Region",
+      "countryCode": "PH"
+    },
+    "profiles": [
+      {
+        "network": "github",
+        "username": "GITHUB_USERNAME",
+        "url": "https://github.com/GITHUB_USERNAME"
+      }
+    ]
+  },
+  "interests": [
+    {
+      "name": "Computer Hardware"
+    },
+    {
+      "name": "Networking"
+    },
+    {
+      "name": "Real-time Graphics"
+    },
+    {
+      "name": "Software Testing"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Lyceum of the Philippines University – Davao",
+      "area": "Computer Engineering",
+      "studyType": "B.S.",
+      "endDate": "2029 (expected)",
+      "gpa": "",
+      "courses": [
+        "Java Programming",
+        "Data Structures and Algorithms",
+        "Discrete Mathematics",
+        "Physics"
+      ]
+    }
+  ],
+  "work": [],
+  "volunteer": [],
+  "awards": [],
+  "publications": [],
+  "skills": [
+    {
+      "name": "Programming",
+      "keywords": [
+        "Java",
+        "Python"
+      ]
+    },
+    {
+      "name": "Software Testing / QA",
+      "keywords": [
+        "Functional testing",
+        "Quality control",
+        "Python unittest"
+      ]
+    },
+    {
+      "name": "Tools",
+      "keywords": [
+        "Git",
+        "GitHub",
+        "Flet"
+      ]
+    },
+    {
+      "name": "Hardware & Networking",
+      "keywords": [
+        "Network configuration",
+        "Hardware tinkering",
+        "Game server hosting"
+      ]
+    }
+  ],
+  "projects": []
+}
