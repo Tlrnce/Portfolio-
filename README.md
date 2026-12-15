@@ -8,7 +8,7 @@ My personal portfolio site. I build software, graphics and network hardware proj
 
 ## 🌐 Live site
 
-**[YOUR-USERNAME.github.io](https://YOUR-USERNAME.github.io)**, hosted with GitHub Pages.
+**(https://tlrnce.github.io/Portfolio-/)**, hosted with GitHub Pages.
 
 ## 🗂️ What's on the site
 
