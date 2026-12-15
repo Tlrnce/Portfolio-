@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Drew Bantan · Portfolio
+     Colors: change the values on the :root line in the first <style> block.
+     Before publishing, fill in every <span class="fill">__</span> blank (project results)
+     and paste your GitHub profile URL into the GitHub button in the Contact section. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drew Bantan | Aspiring Computer Engineer</title>
+<meta name="description" content="Drew Bantan's computer engineering portfolio: projects in software testing, GLSL graphics and 5G networking.">
+<meta name="theme-color" content="#070d09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drew Bantan | Aspiring Computer Engineer">
+<meta property="og:description" content="Computer engineering student in Davao, Philippines. Software, graphics, and network hardware projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070d09'/%3E%3Ctext x='32' y='46' font-size='40' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%237dff9a'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d09;--panel:#0e1711;--line:#1d3324;--text:#dcf5e1;--muted:#86a891;--accent:#7dff9a;--copper:#c7f464;--ok:#5ee0d0;--deep:#050906;--on-accent:#06140a;--bg-rgb:7,13,9;--line-rgb:29,51,36;--accent-rgb:125,255,154;--muted-rgb:134,168,145;--ok-rgb:94,224,208;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:1.5rem}
+section{padding:5.5rem 0 1rem;position:relative;z-index:1}
+.eyebrow{font:500 .85rem "IBM Plex Mono",monospace;color:var(--copper);margin:0 0 .5rem}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
+h2 .trace{display:block;height:3px;width:0;margin-top:.6rem;background:linear-gradient(90deg,var(--accent),var(--copper));border-radius:2px;transition:width .9s .15s cubic-bezier(.2,.7,.2,1)}
+section.seen h2 .trace{width:72px}
+.lead{color:var(--muted);max-width:62ch}
+.fill{display:inline-block;font:500 .8em "IBM Plex Mono",monospace;color:var(--on-accent);background:var(--accent);padding:0 .4em;border-radius:4px}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(var(--line-rgb),.3) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--line-rgb),.3) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 10%,transparent 70%)}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:30;background:linear-gradient(90deg,var(--copper),var(--accent));transform:scaleX(0);transform-origin:left}
+header{position:sticky;top:0;z-index:20;background:rgba(var(--bg-rgb),.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.4rem;height:64px}
+.logo{font-weight:700;font-size:1.3rem;text-decoration:none;color:var(--text)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:1.3rem;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+.clock{font:500 .8rem "IBM Plex Mono",monospace;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.clock b{color:var(--accent);font-weight:500}
+@media (max-width:820px){nav{display:none}.clock{margin-left:auto}}
+</style>
+<div class="bg" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#home">D<span>.</span></a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <span class="clock" title="Local time in Davao">Davao <b id="clock">--:--</b></span>
+</div></header>
+
+<main>
+<style>
+#boot{position:fixed;inset:0;z-index:60;background:var(--deep);display:flex;align-items:flex-end;padding:2rem;font:.9rem/1.7 "IBM Plex Mono",monospace;color:var(--muted);transition:opacity .6s,visibility .6s}
+#boot.done{opacity:0;visibility:hidden}
+#boot b{color:var(--accent);font-weight:500}
+#boot .ok{color:var(--ok)}
+#bootBar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--copper),var(--accent));transition:width .3s}
+#skip{position:absolute;top:1rem;right:1rem;font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;min-height:40px;padding:0 .9rem;cursor:pointer}
+.hero{position:relative;z-index:1;min-height:calc(100svh - 64px);display:grid;align-items:end;padding:3rem clamp(1.2rem,5vw,4rem) 3.5rem;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,var(--bg) 97%);pointer-events:none}
+.me{position:absolute;z-index:1;right:clamp(0rem,7vw,8rem);bottom:-30%;height:122%;width:auto;max-width:none;filter:drop-shadow(0 0 44px rgba(var(--accent-rgb),.2))}
+.hc{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
+.hero h1{font-size:clamp(3.2rem,10.5vw,8.2rem);letter-spacing:-.04em;line-height:.98}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.ready .hero h1 .ln>span{animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.ready .me{animation:me 1.2s .15s cubic-bezier(.2,.8,.2,1) backwards}
+.ready .hc .fade{animation:fd .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+@keyframes up{to{transform:none}}@keyframes me{from{opacity:0;transform:translateY(50px)}}@keyframes fd{from{opacity:0;transform:translateY(16px)}}
+.hc .lead{font-size:1.05rem;margin:1rem 0 0;max-width:46ch}
+.role{font:1rem "IBM Plex Mono",monospace;color:var(--muted);margin:.9rem 0 0;min-height:1.7em}
+.role b{color:var(--accent);font-weight:500}
+.caret{display:inline-block;width:.55ch;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem "Space Grotesk",sans-serif;cursor:pointer;background:var(--accent);color:var(--on-accent);min-height:44px;padding:.75rem 1.35rem;border:1px solid var(--accent);border-radius:8px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn.alt{background:rgba(var(--bg-rgb),.5);color:var(--text);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--accent);background:rgba(var(--bg-rgb),.5);color:var(--text)}
+.meta{font:.82rem/1.9 "IBM Plex Mono",monospace;color:var(--muted);text-align:right;background:rgba(var(--bg-rgb),.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
+.meta b{color:var(--text);font-weight:500}
+.sig{display:inline-flex;align-items:flex-end;gap:3px;margin:0 .4rem}
+.sig i{width:4px;background:var(--accent);border-radius:1px;animation:sg 1.6s ease-in-out infinite;animation-delay:calc(var(--k)*.15s)}
+@keyframes sg{50%{opacity:.3}}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.6rem 0 1.2rem}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1}
+.stats b span{font:inherit;color:inherit;margin:0}
+.stats>div>span{font:.8rem "IBM Plex Mono",monospace;color:var(--muted);margin-top:.4rem}
+@media (max-width:760px){.hc{grid-template-columns:1fr}.meta{text-align:left;justify-self:start}.me{right:-22%;height:78%;bottom:-6%;opacity:.5}}
+</style>
+<div id="boot" aria-hidden="true"><div id="bootTxt"></div><span id="bootBar"></span><button id="skip" type="button">skip ↵</button></div>
+<section class="hero" id="home">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <img class="me" src="images/drew.webp" alt="Drew Bantan in his LPU Davao uniform" width="560" height="1203">
+  <div class="hc">
+    <div>
+      <h1><span class="ln"><span style="--d:.05s">Drew</span></span><span class="ln"><span style="--d:.2s">Bantan<em>.</em></span></span></h1>
+      <p class="role fade" style="--d:.45s" aria-label="Currently building software, graphics and network hardware">&gt; currently building <b id="rot">software</b><span class="caret"></span></p>
+      <p class="lead fade" style="--d:.55s">Second-year Computer Engineering student at LPU Davao. I follow the signal from the code on the screen to the antenna on the roof.</p>
+      <div class="actions fade" style="--d:.65s">
+        <a class="btn" href="#projects">See my projects →</a>
+        <a class="btn alt" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="meta fade" style="--d:.8s">
+      <div>LPU Davao · BS CpE <b>Year 2</b></div>
+      <div>Signal<span class="sig"><i style="--k:0;height:6px"></i><i style="--k:1;height:9px"></i><i style="--k:2;height:12px"></i><i style="--k:3;height:15px"></i></span>open to internships</div>
+    </div>
+  </div>
+</section>
+<div class="wrap stats">
+  <div><b data-n="3">0</b><span>projects shipped or in progress</span></div>
+  <div><b data-n="6">0</b><span>languages and tools</span></div>
+  <div><b>Yr <span data-n="2">0</span></b><span>of BS Computer Engineering</span></div>
+</div>
+
+
+<style>
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:.9rem 0;margin-top:1rem;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);position:relative;z-index:1}
+.track{display:flex;width:max-content;animation:scroll 36s linear infinite}
+.track div{display:flex;gap:2.5rem;padding-right:2.5rem}
+.track span{font:.9rem "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap}
+.track span::before{content:"◆";color:var(--copper);margin-right:.7rem;font-size:.6rem;vertical-align:.15em}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+</style>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+.about p{color:var(--muted)}
+.about p strong{color:var(--text)}
+.how{display:grid;gap:.9rem}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem}
+.how b{grid-row:span 2;font:500 .85rem "IBM Plex Mono",monospace;color:var(--copper)}
+.how h3{font-size:1.05rem}
+.how p{margin:0;font-size:.93rem;color:var(--muted)}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="about">
+  <p class="eyebrow">About</p>
+  <h2>A little about me<span class="trace"></span></h2>
+  <div class="about">
+    <div class="reveal">
+      <p>I'm a <strong>second-year Computer Engineering student at Lyceum of the Philippines University – Davao</strong>. I like breaking a problem into small steps and testing each one until it works.</p>
+      <p>That habit made me the <strong>QA Lead on AlgoLens</strong>, our team's algorithm visualizer. Outside class I write a Minecraft shader pack from scratch and experiment with antennas and settings on my home 5G modem.</p>
+      <p>Over the next two years I want to strengthen my programming foundations, finish and document more projects, and find out which path fits me best: embedded systems, networking, or graphics programming.</p>
+    </div>
+    <div class="how">
+      <div class="reveal"><b>test</b><h3>I check before I trust</h3><p>As QA Lead I wrote the test cases and logged bugs before each AlgoLens release.</p></div>
+      <div class="reveal"><b>build</b><h3>I learn by making things</h3><p>Shaders, modem tweaks, small apps: build it, break it, fix it, repeat.</p></div>
+      <div class="reveal"><b>measure</b><h3>I want numbers, not feelings</h3><p>I compare before-and-after results to see if a change actually helped.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem;margin-top:2rem}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+.sk h3{font-size:1.1rem;margin-bottom:.9rem}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3rem 1rem;padding:.45rem 0;border-top:1px solid rgba(var(--line-rgb),.6)}
+.row span{font-size:.95rem}
+.pips{display:flex;gap:4px}
+.pips i{width:22px;height:8px;border-radius:2px;background:var(--line);transition:background .4s calc(var(--i)*90ms)}
+.sk.in .pips i.on{background:linear-gradient(90deg,var(--copper),var(--accent))}
+.row small{grid-column:1/-1;font:.72rem "IBM Plex Mono",monospace;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.2rem;font:.78rem "IBM Plex Mono",monospace;color:var(--muted)}
+</style>
+<section class="wrap" id="skills">
+  <p class="eyebrow">Skills</p>
+  <h2>What I can do right now<span class="trace"></span></h2>
+  <p class="lead">Rated with the course's four-step scale: none, basic, intermediate, advanced. I update these as I learn.</p>
+  <div class="skills" id="skillGrid"></div>
+  <p class="legend"><span>1 bar = basic</span><span>2 = intermediate</span><span>3 = advanced</span><span>Levels are my own assessment, not certifications</span></p>
+</section>
+
+<style>
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.2rem;margin-top:2rem}
+.card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .25s,transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),.12),transparent 70%);z-index:2}
+.card:hover::before{opacity:1}
+.prev{aspect-ratio:16/9;background:var(--deep);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.prev canvas{width:100%;height:100%;display:block}
+.prev .lbl{position:absolute;left:.7rem;top:.6rem;font:.72rem "IBM Plex Mono",monospace;color:var(--muted);background:rgba(var(--bg-rgb),.8);padding:.1rem .45rem;border-radius:4px}
+.body{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.kind{font:.78rem "IBM Plex Mono",monospace;color:var(--copper)}
+.body h3{font-size:1.25rem}
+.body p{margin:0;color:var(--muted);font-size:.95rem}
+.body dl{margin:.3rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;font-size:.9rem}
+.body dt{font:.75rem "IBM Plex Mono",monospace;color:var(--accent);padding-top:.2rem}
+.body dd{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:.12rem .75rem;font:.8rem "IBM Plex Mono",monospace;color:var(--muted);transition:color .2s,border-color .2s,transform .2s}
+.tags span:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.body .tags{margin-top:auto;padding-top:.6rem}
+.body a.more{font:500 .85rem "IBM Plex Mono",monospace;text-decoration:none}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#1b2b55 0%,#c2714a 62%,#e2bf5a 78%,#0b1411 78.5%);animation:day 12s ease-in-out infinite alternate}
+.sun{position:absolute;left:50%;top:58%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 60px 20px rgba(255,210,120,.55);animation:sun 12s ease-in-out infinite alternate}
+.rays{position:absolute;left:50%;top:58%;width:520px;height:520px;margin:-260px;background:repeating-conic-gradient(from 0deg,rgba(255,230,160,.16) 0 4deg,transparent 4deg 14deg);mask-image:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 60%);animation:spin 40s linear infinite}
+.blocks{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#1d3a2a 0 26px,#234733 26px 52px);box-shadow:inset 0 6px 0 #3f7a3a}
+@keyframes day{to{filter:hue-rotate(-25deg) brightness(.75)}}@keyframes sun{to{top:46%}}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<section class="wrap" id="projects">
+  <p class="eyebrow">Selected work</p>
+  <h2>Projects<span class="trace"></span></h2>
+  <p class="lead">One team project and two personal builds. Each card says what I did and what came out of it.</p>
+  <div class="projects">
+    <article class="card reveal">
+      <div class="prev"><canvas id="sortCv" aria-label="Animated bubble sort"></canvas><span class="lbl">live: bubble sort</span></div>
+      <div class="body">
+        <span class="kind">Team project · DSA final</span>
+        <h3>AlgoLens</h3>
+        <p>A desktop app that animates data structures and algorithms step by step, built in Python with Flet.</p>
+        <dl><dt>Role</dt><dd>QA Lead: functional testing and release checks</dd><dt>Did</dt><dd>Wrote <span class="fill">__</span> test cases and logged <span class="fill">__</span> bugs across the sorting, searching and tree modules</dd></dl>
+        <div class="tags"><span>Python</span><span>Flet</span><span>Testing</span></div>
+        <a class="more" href="https://github.com/P1tch-Black/Algo_Visualizer" target="_blank" rel="noopener">View repository ↗</a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="prev"><div class="sky"></div><div class="rays"></div><div class="sun"></div><div class="blocks"></div><span class="lbl">preview</span></div>
+      <div class="body">
+        <span class="kind">Personal · Graphics · In progress</span>
+        <h3>LuminosShaders</h3>
+        <p>A Minecraft shader pack written from scratch in GLSL.</p>
+        <dl><dt>Done</dt><dd>Lighting and sky <span class="fill">edit</span></dd><dt>Next</dt><dd>PBR materials, volumetric light, low/medium/high presets</dd></dl>
+        <div class="tags"><span>GLSL</span><span>Lighting</span><span>In progress</span></div>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="prev"><canvas id="sigCv" aria-label="Animated latency graph"></canvas><span class="lbl">live: jitter before → after</span></div>
+      <div class="body">
+        <span class="kind">Personal · Hardware</span>
+        <h3>5G modem antenna upgrade</h3>
+        <p>Added an external antenna to my own home 5G modem, then tested band and network-mode settings to steady the connection.</p>
+        <dl><dt>Result</dt><dd>Jitter from <span class="fill">__ ms</span> to <span class="fill">__ ms</span>, signal (SINR) from <span class="fill">__</span> to <span class="fill">__ dB</span></dd></dl>
+        <div class="tags"><span>Hardware</span><span>5G</span><span>Networking</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.contact{text-align:center;padding-bottom:5rem}
+.contact .lead{margin:0 auto 1.8rem}
+.contact .actions{justify-content:center}
+#copied{min-height:1.5em;font:.85rem "IBM Plex Mono",monospace;color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+</style>
+<section class="wrap contact" id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Let's connect<span class="trace" style="margin-inline:auto"></span></h2>
+  <p class="lead">Open to internship leads, collaboration, and honest feedback on my projects.</p>
+  <div class="actions">
+    <a class="btn" href="mailto:drwjstnn@gmail.com">drwjstnn@gmail.com</a>
+    <button class="btn alt" id="copy" type="button">Copy email</button>
+    <a class="btn alt" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <p id="copied" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Drew Bantan · Built from scratch with HTML, CSS and JavaScript</span><a href="#home">Back to top ↑</a></div></footer>
+
+<style>
+.caret-on,.caret-on *{cursor:none!important}
+#tc{position:fixed;left:0;top:0;z-index:56;pointer-events:none;width:10px;height:19px;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.7);animation:tblink 1s steps(1) infinite;transition:width .15s,height .15s,margin .15s;display:none;transform:translate(-99px,-99px)}
+#tc::after{content:"";position:absolute;left:16px;top:-2px;font:500 .75rem "IBM Plex Mono",monospace;color:var(--accent);white-space:nowrap;text-shadow:0 0 6px rgba(var(--accent-rgb),.6)}
+#tc.link{width:18px;height:3px;margin-top:17px;animation-duration:.6s}
+#tc.link::after{content:attr(data-l);top:-24px;left:22px;background:rgba(var(--bg-rgb),.9);border:1px solid var(--line);border-radius:4px;padding:0 .4rem}
+@keyframes tblink{50%{opacity:.25}}
+.caret-on #tc{display:block}
+</style>
+<div id="tc" aria-hidden="true"></div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* data */
+const tools=['Java','Python','HTML','CSS','JavaScript','GLSL','Flet','Git','5G networking','Software testing','Discrete math'];
+$('#track').innerHTML=[0,1].map(()=>'<div>'+tools.map(t=>`<span>${t}</span>`).join('')+'</div>').join('');
+const skills=[
+ ['Programming',[['Java',1,'OOP coursework'],['Python',2,'AlgoLens, scripts'],['HTML / CSS / JS',1,'this site'],['GLSL',1,'LuminosShaders']]],
+ ['Frameworks & tools',[['Flet',2,'AlgoLens UI'],['Git & GitHub',1,'version control'],['VS Code',2,'daily editor']]],
+ ['Engineering',[['Software testing',2,'QA Lead, AlgoLens'],['Networking (5G, LTE)',2,'modem tuning'],['Discrete math',1,'coursework'],['Algorithms',1,'sorting, searching, recursion']]]
+];
+$('#skillGrid').innerHTML=skills.map(([h,rows])=>`<div class="sk reveal"><h3>${h}</h3>${rows.map(([n,l,s])=>`<div class="row"><span>${n}</span><span class="pips" aria-label="${['none','basic','intermediate','advanced'][l]}">${[1,2,3].map((k,i)=>`<i style="--i:${i}" class="${k<=l?'on':''}"></i>`).join('')}</span><small>${s}</small></div>`).join('')}</div>`).join('');
+
+/* reveal + section underline */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','seen');io.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach((el,i)=>{el.style.setProperty('--d',(i%3)*90+'ms');io.observe(el)});
+$$('main section').forEach(s=>io.observe(s));
+
+/* scroll: progress + active nav */
+const links=$$('nav a'),secs=$$('main section[id]');
+let tick=false;
+function upd(){tick=false;const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;
+ let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+
+/* clock */
+function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-PH',{timeZone:'Asia/Manila',hour:'2-digit',minute:'2-digit'})}
+clock();setInterval(clock,15000);
+
+/* palette colors for the canvases */
+const col={};
+function readCol(){const st=getComputedStyle(document.documentElement);['accent','copper','line','muted','ok','text','bg'].forEach(k=>col[k]=st.getPropertyValue('--'+k).trim());['accent','muted'].forEach(k=>col[k+'Rgb']=st.getPropertyValue('--'+k+'-rgb').trim())}
+readCol();
+
+/* hero intro: count up + rotating word, started after the boot screen */
+let started=false;
+function startHero(){if(started)return;started=true;document.documentElement.classList.add('ready');
+ $$('[data-n]').forEach(el=>{const n=+el.dataset.n;if(reduce){el.textContent=n;return}let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),500)});
+ const rot=$('#rot');
+ if(!reduce){const words=['software','graphics','network hardware'];let w=0,c=words[0].length,del=true;
+  const step=()=>{const word=words[w];c+=del?-1:1;rot.textContent=word.slice(0,c);let d=del?45:85;
+   if(!del&&c===word.length){del=true;d=1700}else if(del&&c===0){del=false;w=(w+1)%words.length;d=250}setTimeout(step,d)};setTimeout(step,2400)}}
+
+/* boot screen: once per visit, replayable from the palette panel */
+const boot=$('#boot'),bootTxt=$('#bootTxt'),bootBar=$('#bootBar');
+const lines=['<b>drew@lpu-davao</b>:~$ ./portfolio --boot','loading modules: software graphics network ..... <span class="ok">ok</span>','checking antenna ........................... <span class="ok">ok</span>','compiling shaders .......................... <span class="ok">ok</span>','welcome.'];
+let bootTimer=null;
+function endBoot(){clearTimeout(bootTimer);boot.classList.add('done');try{sessionStorage.setItem('booted','1')}catch(e){}startHero()}
+function runBoot(){clearTimeout(bootTimer);boot.classList.remove('done');bootTxt.innerHTML='';bootBar.style.width='0';let i=0;
+ const add=()=>{if(i<lines.length){bootTxt.innerHTML+=lines[i++]+'<br>';bootBar.style.width=(i/lines.length*100)+'%';bootTimer=setTimeout(add,i===1?420:300)}else bootTimer=setTimeout(endBoot,500)};add()}
+let seen=false;try{seen=sessionStorage.getItem('booted')}catch(e){}
+if(reduce||seen){boot.classList.add('done');startHero()}else runBoot();
+$('#skip').addEventListener('click',endBoot);
+addEventListener('keydown',e=>{if(!boot.classList.contains('done')&&(e.key==='Enter'||e.key==='Escape'))endBoot()});
+
+/* wave field: lines bend toward the pointer, pauses when off screen */
+const fc=$('#field'),fx=fc.getContext('2d');let FW,FH,ph=0,mx=.72,my=.4,onScreen=true;
+function fsize(){const d=devicePixelRatio||1;FW=fc.clientWidth;FH=fc.clientHeight;fc.width=FW*d;fc.height=FH*d;fx.setTransform(d,0,0,d,0,0)}
+fsize();addEventListener('resize',fsize);
+$('#home').addEventListener('pointermove',e=>{const r=fc.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+function field(){fx.clearRect(0,0,FW,FH);const rows=26;
+ for(let r=0;r<rows;r++){const y0=FH*.06+r*(FH*.84/rows),a=.12+.5*(1-Math.abs(r/rows-my));const major=r%5===0;
+  fx.strokeStyle=major?`rgba(${col.accentRgb},${a})`:`rgba(${col.mutedRgb},${a*.35})`;fx.lineWidth=major?1.6:1;fx.beginPath();
+  for(let i=0;i<=FW;i+=8){const dx=i/FW-mx,dy=y0/FH-my,f=Math.exp(-(dx*dx+dy*dy)*14);const y=y0+Math.sin(i*.012+ph+r*.35)*(6+f*38);i?fx.lineTo(i,y):fx.moveTo(i,y)}fx.stroke()}}
+field();
+new IntersectionObserver(es=>onScreen=es[0].isIntersecting).observe($('#home'));
+if(!reduce)(function loop(){if(onScreen){ph+=.025;field()}requestAnimationFrame(loop)})();
+
+/* pointer effects */
+if(fine&&!reduce){
+ $$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+}
+
+/* canvas helpers */
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
+
+/* bubble sort preview */
+const sc=$('#sortCv');let arr=[],i=0,j=0,flash=-1;
+const shuffle=()=>{arr=Array.from({length:14},(_,k)=>k+1).sort(()=>Math.random()-.5);i=0;j=0};shuffle();
+function sortStep(){if(i>=arr.length-1){setTimeout(shuffle,1400);return}flash=-1;if(arr[j]>arr[j+1]){[arr[j],arr[j+1]]=[arr[j+1],arr[j]];flash=j}j++;if(j>=arr.length-1-i){j=0;i++}}
+function drawSort(){const [x,w,h]=fit(sc);x.clearRect(0,0,w,h);const n=arr.length,g=4,bw=(w-40-g*(n-1))/n;
+ arr.forEach((v,k)=>{const bh=v/n*(h-50);const sorted=k>=n-i;x.fillStyle=sorted?col.ok:(k===j||k===j+1)?col.accent:col.line;if(k===flash||k===flash+1)x.fillStyle=col.copper;x.beginPath();x.roundRect(20+k*(bw+g),h-15-bh,bw,bh,3);x.fill()})}
+drawSort();if(!reduce)setInterval(()=>{sortStep();drawSort()},260);
+
+/* jitter graph */
+const sg=$('#sigCv');let tt=0;
+function drawSig(){const [x,w,h]=fit(sg);x.clearRect(0,0,w,h);const mid=w/2;
+ x.strokeStyle=col.line;x.setLineDash([3,4]);x.beginPath();x.moveTo(mid,10);x.lineTo(mid,h-10);x.stroke();x.setLineDash([]);
+ x.font='11px IBM Plex Mono, monospace';x.fillStyle=col.muted;x.fillText('before',14,h-12);x.fillText('after',mid+14,h-12);
+ [[0,col.copper,22],[mid,col.accent,4]].forEach(([ox,col,amp])=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();
+  for(let k=0;k<=mid-20;k+=4){const p=k+tt,n=Math.sin(p*.09)*.5+Math.sin(p*.23)*.3+Math.sin(p*.51+1)*.2;const y=h*.45+n*amp*(ox?1:1+Math.sin(p*.05)*.6);k?x.lineTo(ox+10+k,y):x.moveTo(ox+10+k,y)}x.stroke()});
+ const bars=(ox,lvl,c)=>{for(let b=0;b<4;b++){x.fillStyle=b<lvl?c:col.line;x.fillRect(ox+b*8,22-b*4,5,8+b*4)}};bars(mid-50,2,col.copper);bars(w-50,4,col.accent)}
+drawSig();if(!reduce)(function loop(){tt+=1.5;drawSig();requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{drawSort();drawSig()});
+
+/* copy */
+$('#copy').addEventListener('click',()=>{const m='drwjstnn@gmail.com';const done=s=>{$('#copied').textContent=s;setTimeout(()=>$('#copied').textContent='',2500)};
+ (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>done('Email copied.'),()=>done('Copy blocked here. Email: '+m))});
+/* terminal caret cursor: mouse only, off with reduced motion */
+if(fine&&!reduce){
+ const tc=$('#tc');document.documentElement.classList.add('caret-on');
+ const label=el=>{const a=el&&el.closest('a,button');if(!a)return '';const h=a.getAttribute('href');return h&&h.startsWith('#')?h.slice(1):(a.textContent.trim().split(/\s+/).slice(0,2).join(' ').toLowerCase()||'open')};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tc.style.transform=`translate(${e.clientX}px,${e.clientY-9}px)`;const l=label(e.target);tc.classList.toggle('link',!!l);tc.dataset.l=l?l+' ↵':''},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>tc.style.transform='translate(-99px,-99px)');
+}
+}
+</script>
+</body>
+</html>
