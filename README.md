@@ -60,8 +60,7 @@ All colors are on the `:root` line at the top of the first `<style>` block in `i
 ## 📬 Contact
 
 - Email: drwjstnn@gmail.com
-- GitHub: [YOUR-USERNAME](https://github.com/YOUR-USERNAME)
-
+- GitHub: [Tlrnce](https://github.com/Tlrnce)
 ---
 
 <sub>Made for the Research Portfolio Requirements lab · LPU Davao · © 2026 Drew Bantan</sub>
