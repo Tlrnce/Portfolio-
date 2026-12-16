@@ -2,8 +2,7 @@
 <html lang="en">
 <!-- Drew Bantan · Portfolio
      Colors: change the values on the :root line in the first <style> block.
-     Before publishing, fill in every <span class="fill">__</span> blank (project results)
-     and paste your GitHub profile URL into the GitHub button in the Contact section. -->
+     Before publishing, fill in every <span class="fill">__</span> blank (project results) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,17 +157,20 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
 </style>
 <section class="wrap" id="about">
   <p class="eyebrow">About</p>
-  <h2>A little about me<span class="trace"></span></h2>
+  <h2>A little <em>about me</em><span class="trace"></span></h2>
   <div class="about">
     <div class="reveal">
       <p>I'm a <strong>second-year Computer Engineering student at Lyceum of the Philippines University – Davao</strong>. I like breaking a problem into small steps and testing each one until it works.</p>
       <p>That habit made me the <strong>QA Lead on AlgoLens</strong>, our team's algorithm visualizer. Outside class I write a Minecraft shader pack from scratch and experiment with antennas and settings on my home 5G modem.</p>
       <p>Over the next two years I want to strengthen my programming foundations, finish and document more projects, and find out which path fits me best: embedded systems, networking, or graphics programming.</p>
     </div>
-    <div class="how">
-      <div class="reveal"><b>test</b><h3>I check before I trust</h3><p>As QA Lead I wrote the test cases and logged bugs before each AlgoLens release.</p></div>
-      <div class="reveal"><b>build</b><h3>I learn by making things</h3><p>Shaders, modem tweaks, small apps: build it, break it, fix it, repeat.</p></div>
-      <div class="reveal"><b>measure</b><h3>I want numbers, not feelings</h3><p>I compare before-and-after results to see if a change actually helped.</p></div>
+    <div class="term reveal">
+     <div class="tbar"><i></i><i></i><i></i><span>~/drew/how-i-work</span></div>
+     <div class="how">
+      <div><b>test</b><h3>I check before I trust</h3><p>As QA Lead I wrote the test cases and logged bugs before each AlgoLens release.</p></div>
+      <div><b>build</b><h3>I learn by making things</h3><p>Shaders, modem tweaks, small apps: build it, break it, fix it, repeat.</p></div>
+      <div><b>measure</b><h3>I want numbers, not feelings</h3><p>I compare before-and-after results to see if a change actually helped.</p></div>
+     </div>
     </div>
   </div>
 </section>
@@ -187,7 +189,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
 </style>
 <section class="wrap" id="skills">
   <p class="eyebrow">Skills</p>
-  <h2>What I can do right now<span class="trace"></span></h2>
+  <h2>What I can do <em>right now</em><span class="trace"></span></h2>
   <p class="lead">Rated with the course's four-step scale: none, basic, intermediate, advanced. I update these as I learn.</p>
   <div class="skills" id="skillGrid"></div>
   <p class="legend"><span>1 bar = basic</span><span>2 = intermediate</span><span>3 = advanced</span><span>Levels are my own assessment, not certifications</span></p>
@@ -222,10 +224,10 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
 </style>
 <section class="wrap" id="projects">
   <p class="eyebrow">Selected work</p>
-  <h2>Projects<span class="trace"></span></h2>
+  <h2>Things I've <em>built</em><span class="trace"></span></h2>
   <p class="lead">One team project and two personal builds. Each card says what I did and what came out of it.</p>
   <div class="projects">
-    <article class="card reveal">
+    <article class="card feat reveal">
       <div class="prev"><canvas id="sortCv" aria-label="Animated bubble sort"></canvas><span class="lbl">live: bubble sort</span></div>
       <div class="body">
         <span class="kind">Team project · DSA final</span>
@@ -268,18 +270,21 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 </style>
 <section class="wrap contact" id="contact">
+ <div class="cbox">
   <p class="eyebrow">Contact</p>
-  <h2>Let's connect<span class="trace" style="margin-inline:auto"></span></h2>
+  <h2>Let's <em>connect</em>.<span class="trace" style="margin-inline:auto"></span></h2>
   <p class="lead">Open to internship leads, collaboration, and honest feedback on my projects.</p>
   <div class="actions">
     <a class="btn" href="mailto:drwjstnn@gmail.com">drwjstnn@gmail.com</a>
     <button class="btn alt" id="copy" type="button">Copy email</button>
-    <a class="btn alt" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn alt" href="https://github.com/Tlrnce" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
   <p id="copied" role="status" aria-live="polite"></p>
+  <p class="avail"><span class="dot"></span>Open to internships · Davao, PH · GMT+8</p>
+ </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Drew Bantan · Built from scratch with HTML, CSS and JavaScript</span><a href="#home">Back to top ↑</a></div></footer>
+<footer><div class="wordmark" aria-hidden="true">drew bantan</div><div class="wrap"><span>© 2026 Drew Bantan · Built from scratch with HTML, CSS and JavaScript</span><a href="#home">Back to top ↑</a></div></footer>
 
 <style>
 .caret-on,.caret-on *{cursor:none!important}
@@ -291,6 +296,109 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .caret-on #tc{display:block}
 </style>
 <div id="tc" aria-hidden="true"></div>
+
+<style>
+/* ===== Polish layer: overrides the section styles above ===== */
+:root{--panel-hi:#122019;--grad:linear-gradient(100deg,var(--accent),var(--copper))}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 8%,rgba(var(--accent-rgb),.07),transparent 70%),radial-gradient(600px 600px at 0% 75%,rgba(var(--ok-rgb),.045),transparent 70%)}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* header: pill nav */
+nav{gap:.2rem;background:rgba(var(--line-rgb),.25);border:1px solid var(--line);border-radius:999px;padding:.25rem}
+nav a{padding:.32rem .9rem;border-radius:999px;transition:color .2s,background .2s}
+nav a::after{display:none}
+nav a:hover{background:rgba(var(--accent-rgb),.06)}
+nav a.active{background:rgba(var(--accent-rgb),.12);color:var(--accent)}
+
+/* section headings */
+main{counter-reset:sec}
+section.wrap{counter-increment:sec;padding-top:7rem}
+.eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.eyebrow::before{content:"0" counter(sec);color:var(--accent);font-weight:500}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h2{font-size:clamp(2.2rem,5.2vw,3.6rem);letter-spacing:-.035em;line-height:1.02}
+h2 em,.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .trace{display:none}
+.lead{font-size:1.05rem}
+
+/* placeholders: look intentional, not broken */
+.fill{background:rgba(var(--accent-rgb),.07);color:var(--accent);border:1px dashed rgba(var(--accent-rgb),.55);padding:0 .35em;line-height:1.4}
+
+/* stats strip */
+.stats{width:calc(100% - 3rem);max-width:calc(1100px - 3rem);border:1px solid var(--line);border-radius:18px;padding:1.5rem 0;margin-top:2rem;background:linear-gradient(180deg,rgba(var(--accent-rgb),.04),transparent),var(--panel);gap:0}
+.stats>div{padding:0 1.8rem}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marquee{margin-top:3rem}
+.track span{font-size:1rem;color:rgba(var(--muted-rgb),.85)}
+
+/* shared panel look */
+.term,.sk,.card{background:linear-gradient(180deg,rgba(var(--accent-rgb),.035),transparent 45%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 20px 40px -24px rgba(0,0,0,.6)}
+
+/* about: terminal window */
+.about{align-items:start}
+.about>div:first-child p:first-child{font-size:1.2rem;color:var(--text);line-height:1.55}
+.term{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:7px;padding:.75rem 1rem;border-bottom:1px solid var(--line);background:rgba(var(--bg-rgb),.6)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#e0605a}
+.tbar i:nth-child(2){background:#e0b450}.tbar i:nth-child(3){background:var(--accent)}
+.tbar span{margin-left:.6rem;font:.78rem "IBM Plex Mono",monospace;color:var(--muted)}
+.how{gap:0}
+.how div{background:none;border:0;border-radius:0;padding:1.2rem 1.3rem;border-top:1px solid rgba(var(--line-rgb),.7);transition:background .25s}
+.how div:first-child{border-top:0}
+.how div:hover{background:rgba(var(--accent-rgb),.04)}
+.how b{color:var(--accent);min-width:5.5ch}
+.how b::before{content:"$ ";color:var(--muted)}
+
+/* skills */
+.sk{border-radius:16px;padding:1.5rem;transition:border-color .3s,transform .3s}
+.sk:hover{border-color:rgba(var(--accent-rgb),.45);transform:translateY(-3px)}
+.sk h3{display:flex;align-items:baseline;gap:.7rem;font-size:1.2rem;margin-bottom:1rem}
+.sk h3 span{font:500 .75rem "IBM Plex Mono",monospace;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.35);border-radius:6px;padding:.05rem .4rem}
+.row{padding:.6rem 0}
+.pips i{width:20px;height:7px;border-radius:99px}
+.sk.in .pips i.on{box-shadow:0 0 10px rgba(var(--accent-rgb),.45)}
+
+/* projects: featured card spans the top */
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.card{border-radius:18px}
+.card.feat{grid-column:1/-1;flex-direction:row}
+.card.feat .prev{flex:1.25;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
+.card.feat .body{flex:1;padding:2.2rem 2.2rem 2rem;justify-content:center}
+.card.feat h3{font-size:2rem}
+.body h3{font-size:1.45rem;letter-spacing:-.02em}
+.prev::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.prev .lbl{z-index:2;border:1px solid var(--line)}
+.body a.more{display:inline-flex;align-self:flex-start;gap:.3rem;margin-top:.4rem;padding:.45rem .9rem;border:1px solid rgba(var(--accent-rgb),.4);border-radius:8px;transition:background .2s,color .2s}
+.body a.more:hover{background:var(--accent);color:var(--on-accent)}
+@media (max-width:860px){.projects{grid-template-columns:1fr}.card.feat{flex-direction:column}.card.feat .prev{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.card.feat .body{padding:1.25rem 1.3rem 1.4rem}.card.feat h3{font-size:1.45rem}}
+
+/* contact card */
+.contact{padding-bottom:6rem}
+.cbox{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:clamp(2.5rem,7vw,5rem) clamp(1.3rem,5vw,4rem);background:radial-gradient(600px 300px at 50% 0%,rgba(var(--accent-rgb),.13),transparent 70%),var(--panel)}
+.cbox::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(var(--line-rgb),.35) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--line-rgb),.35) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%)}
+.cbox>*{position:relative}
+.contact .eyebrow{justify-content:center}
+.contact .eyebrow::after{display:none}
+.contact h2{font-size:clamp(2.6rem,7vw,5rem)}
+.avail{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin:.6rem 0 0;font:.8rem "IBM Plex Mono",monospace;color:var(--muted)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+
+/* footer wordmark */
+footer{border-top:0;padding-top:0;overflow:hidden}
+.wordmark{font:700 clamp(3.5rem,15vw,13rem)/.8 "Space Grotesk",sans-serif;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(var(--accent-rgb),.22);margin-bottom:2rem;user-select:none}
+footer .wrap{padding-top:1.6rem;background:linear-gradient(var(--line),var(--line)) center top/calc(100% - 3rem) 1px no-repeat}
+footer a{text-decoration:none}
+
+@media (max-width:600px){
+ .stats{padding:1.1rem 0}.stats>div{padding:0 .9rem}.stats>div>span{font-size:.68rem}
+ .bar{gap:.8rem}
+ section.wrap{padding-top:5rem}
+}
+</style>
+
 
 <script>
 {
@@ -306,7 +414,7 @@ const skills=[
  ['Frameworks & tools',[['Flet',2,'AlgoLens UI'],['Git & GitHub',1,'version control'],['VS Code',2,'daily editor']]],
  ['Engineering',[['Software testing',2,'QA Lead, AlgoLens'],['Networking (5G, LTE)',2,'modem tuning'],['Discrete math',1,'coursework'],['Algorithms',1,'sorting, searching, recursion']]]
 ];
-$('#skillGrid').innerHTML=skills.map(([h,rows])=>`<div class="sk reveal"><h3>${h}</h3>${rows.map(([n,l,s])=>`<div class="row"><span>${n}</span><span class="pips" aria-label="${['none','basic','intermediate','advanced'][l]}">${[1,2,3].map((k,i)=>`<i style="--i:${i}" class="${k<=l?'on':''}"></i>`).join('')}</span><small>${s}</small></div>`).join('')}</div>`).join('');
+$('#skillGrid').innerHTML=skills.map(([h,rows],si)=>`<div class="sk reveal"><h3><span>0${si+1}</span>${h}</h3>${rows.map(([n,l,s])=>`<div class="row"><span>${n}</span><span class="pips" aria-label="${['none','basic','intermediate','advanced'][l]}">${[1,2,3].map((k,i)=>`<i style="--i:${i}" class="${k<=l?'on':''}"></i>`).join('')}</span><small>${s}</small></div>`).join('')}</div>`).join('');
 
 /* reveal + section underline */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','seen');io.unobserve(e.target)}}),{threshold:.15});
@@ -386,7 +494,7 @@ function drawSig(){const [x,w,h]=fit(sg);x.clearRect(0,0,w,h);const mid=w/2;
  x.font='11px IBM Plex Mono, monospace';x.fillStyle=col.muted;x.fillText('before',14,h-12);x.fillText('after',mid+14,h-12);
  [[0,col.copper,22],[mid,col.accent,4]].forEach(([ox,col,amp])=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();
   for(let k=0;k<=mid-20;k+=4){const p=k+tt,n=Math.sin(p*.09)*.5+Math.sin(p*.23)*.3+Math.sin(p*.51+1)*.2;const y=h*.45+n*amp*(ox?1:1+Math.sin(p*.05)*.6);k?x.lineTo(ox+10+k,y):x.moveTo(ox+10+k,y)}x.stroke()});
- const bars=(ox,lvl,c)=>{for(let b=0;b<4;b++){x.fillStyle=b<lvl?c:col.line;x.fillRect(ox+b*8,22-b*4,5,8+b*4)}};bars(mid-50,2,col.copper);bars(w-50,4,col.accent)}
+ const bars=(ox,lvl,c)=>{for(let b=0;b<4;b++){x.fillStyle=b<lvl?c:col.line;x.fillRect(ox+b*8,h-20-(8+b*4),5,8+b*4)}};bars(mid-50,2,col.copper);bars(w-50,4,col.accent)}
 drawSig();if(!reduce)(function loop(){tt+=1.5;drawSig();requestAnimationFrame(loop)})();
 addEventListener('resize',()=>{drawSort();drawSig()});
 
