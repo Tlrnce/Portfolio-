@@ -65,7 +65,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
 
 <main>
 <style>
-#boot{position:fixed;inset:0;z-index:60;background:var(--deep);overflow:hidden;font:.8rem/1.8 "IBM Plex Mono",monospace;color:var(--muted);clip-path:inset(0 0 0 0);transition:clip-path .95s cubic-bezier(.76,0,.24,1),visibility 0s .95s}
+#boot{position:fixed;inset:0;z-index:60;background:var(--deep);overflow:hidden;font:.8rem/1.8 "IBM Plex Mono",monospace;color:var(--muted);clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1),visibility 0s 1s}
 #boot.done{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none}
 #boot>*{transition:opacity .45s,transform .7s cubic-bezier(.76,0,.24,1)}
 #boot.done>*{opacity:0;transform:translateY(-40px)}
@@ -74,21 +74,22 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
 .bgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(var(--line-rgb),.45) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--line-rgb),.45) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 60%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 60%);animation:bgz 3s ease-out both}
 .bgrid::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
 @keyframes bgz{from{transform:scale(1.15);opacity:0}}
+.bgrid{animation-duration:1.8s}
 .bcenter{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding-bottom:6vh}
-.bmark{position:relative;width:clamp(116px,20vw,176px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.4);border-radius:30%;background:radial-gradient(circle,rgba(var(--accent-rgb),.14),transparent 70%),rgba(var(--bg-rgb),.6);box-shadow:0 0 80px rgba(var(--accent-rgb),.18),inset 0 0 30px rgba(var(--accent-rgb),.08);animation:bpop 1s cubic-bezier(.2,.8,.2,1) both}
+.bmark{position:relative;width:clamp(116px,20vw,176px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.4);border-radius:30%;background:radial-gradient(circle,rgba(var(--accent-rgb),.14),transparent 70%),rgba(var(--bg-rgb),.6);box-shadow:0 0 80px rgba(var(--accent-rgb),.18),inset 0 0 30px rgba(var(--accent-rgb),.08);animation:bpop .8s cubic-bezier(.2,.8,.2,1) both}
 #boot .bmark>b{font:700 clamp(3.8rem,9vw,5.8rem)/1 "Space Grotesk",sans-serif;color:var(--text)!important;letter-spacing:-.05em}
 .bmark>b em{font-style:normal;color:var(--accent)}
-.ring{position:absolute;inset:-1px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:30%;opacity:0;animation:ring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
-.ring:nth-child(2){animation-delay:.8s}.ring:nth-child(3){animation-delay:1.6s}
+.ring{position:absolute;inset:-1px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:30%;opacity:0;animation:ring 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+.ring:nth-child(2){animation-delay:1.07s}.ring:nth-child(3){animation-delay:2.13s}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
 @keyframes bpop{from{opacity:0;transform:scale(.7) rotate(-8deg)}}
 .bname{margin:2rem 0 .3rem;font:500 clamp(.95rem,2.4vw,1.25rem) "IBM Plex Mono",monospace;letter-spacing:.55em;padding-left:.55em;color:var(--text);white-space:pre}
-.bsub{margin:0;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;animation:bfd .8s .6s both}
+.bsub{margin:0;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;animation:bfd .6s .4s both}
 @keyframes bfd{from{opacity:0;transform:translateY(8px)}}
 .btop{position:absolute;top:1.3rem;left:clamp(1rem,4vw,2.5rem);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .btop i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:.6rem;box-shadow:0 0 8px var(--accent);animation:blink 1s steps(1) infinite}
 .blog{position:absolute;left:clamp(1rem,4vw,2.5rem);bottom:2rem;max-width:calc(100% - 11rem)}
-.blog div{animation:bfd .3s both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blog div{animation:bfd .25s both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bpct{position:absolute;right:clamp(1rem,4vw,2.5rem);bottom:1.5rem;font:500 clamp(2.6rem,7vw,4.6rem)/1 "IBM Plex Mono",monospace;color:var(--text);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .bpct small{font-size:.38em;color:var(--accent);margin-left:.15em}
 #bootBar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--copper),var(--accent));box-shadow:0 0 12px var(--accent)}
@@ -155,6 +156,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
         <a class="btn" href="#projects">See my projects →</a>
         <a class="btn alt" href="#contact">Get in touch</a>
       </div>
+      <p class="hint fade" style="--d:.8s"><span class="h-mouse">psst: click the waves, or press <kbd>/</kbd> to open my terminal</span><span class="h-touch">psst: tap the waves, or open my terminal with the <kbd>&gt;_</kbd> button</span></p>
     </div>
     <div class="meta fade" style="--d:.8s">
       <div>LPU Davao · BS CpE <b>Year 2</b></div>
@@ -264,7 +266,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
   <p class="lead">One team project and two personal builds. Each card says what I did and what came out of it.</p>
   <div class="projects">
     <article class="card feat reveal">
-      <div class="prev"><canvas id="sortCv" aria-label="Animated bubble sort"></canvas><span class="lbl">live: bubble sort</span></div>
+      <div class="prev"><canvas id="sortCv" data-l="shuffle" aria-label="Animated bubble sort, click to shuffle"></canvas><span class="lbl">live: bubble sort · click to shuffle</span></div>
       <div class="body">
         <span class="kind">Team project · DSA final</span>
         <h3>AlgoLens</h3>
@@ -275,7 +277,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
       </div>
     </article>
     <article class="card reveal">
-      <div class="prev"><div class="sky"></div><div class="rays"></div><div class="sun"></div><div class="blocks"></div><span class="lbl">preview</span></div>
+      <div class="prev" id="skyPrev" data-l="day / night"><div class="sky"></div><div class="stars"></div><div class="rays"></div><div class="sun"></div><div class="blocks"></div><span class="lbl">click: day / night</span></div>
       <div class="body">
         <span class="kind">Personal · Graphics · In progress</span>
         <h3>LuminosShaders</h3>
@@ -285,7 +287,7 @@ nav a:hover,nav a.active{color:var(--text)}nav a:hover::after,nav a.active::afte
       </div>
     </article>
     <article class="card reveal">
-      <div class="prev"><canvas id="sigCv" aria-label="Animated latency graph"></canvas><span class="lbl">live: jitter before → after</span></div>
+      <div class="prev"><canvas id="sigCv" data-l="antenna" aria-label="Animated latency graph, click to toggle the antenna"></canvas><span class="lbl">click: antenna on / off</span></div>
       <div class="body">
         <span class="kind">Personal · Hardware</span>
         <h3>5G modem antenna upgrade</h3>
@@ -324,14 +326,65 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 <style>
 .caret-on,.caret-on *{cursor:none!important}
-#tc{position:fixed;left:0;top:0;z-index:56;pointer-events:none;width:10px;height:19px;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.7);animation:tblink 1s steps(1) infinite;transition:width .15s,height .15s,margin .15s;display:none;transform:translate(-99px,-99px)}
+#tc{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:10px;height:19px;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.7);animation:tblink 1s steps(1) infinite;transition:width .15s,height .15s,margin .15s;display:none;transform:translate(-99px,-99px)}
 #tc::after{content:"";position:absolute;left:16px;top:-2px;font:500 .75rem "IBM Plex Mono",monospace;color:var(--accent);white-space:nowrap;text-shadow:0 0 6px rgba(var(--accent-rgb),.6)}
 #tc.link{width:18px;height:3px;margin-top:17px;animation-duration:.6s}
 #tc.link::after{content:attr(data-l);top:-24px;left:22px;background:rgba(var(--bg-rgb),.9);border:1px solid var(--line);border-radius:4px;padding:0 .4rem}
 @keyframes tblink{50%{opacity:.25}}
 .caret-on #tc{display:block}
 </style>
+<button id="conBtn" class="conbtn" type="button" aria-label="Open terminal" data-l="terminal">&gt;_</button>
+<div id="con" class="con" role="dialog" aria-label="Terminal">
+  <div class="tbar"><i></i><i></i><i></i><span>drew@portfolio: ~</span><button id="conX" type="button" aria-label="Close terminal">×</button></div>
+  <div class="cout" id="cout" aria-live="polite"></div>
+  <form class="cin" id="cin"><label for="cinp">$</label><input id="cinp" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="type help"></form>
+</div>
 <div id="tc" aria-hidden="true"></div>
+<style>
+/* ===== Interaction layer ===== */
+.hint{margin:1.1rem 0 0;font:.78rem "IBM Plex Mono",monospace;color:var(--muted)}
+.hint .h-touch{display:none}
+@media (hover:none){.hint .h-mouse{display:none}.hint .h-touch{display:inline}}
+kbd{font:500 .9em "IBM Plex Mono",monospace;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.4);border-bottom-width:2px;border-radius:5px;padding:0 .35em;background:rgba(var(--accent-rgb),.06)}
+.hero{cursor:crosshair}
+.hero a,.hero button{cursor:pointer}
+#sortCv,#sigCv,#skyPrev{cursor:pointer}
+.prev .lbl{transition:color .2s,border-color .2s}
+.card:hover .prev .lbl{color:var(--accent);border-color:rgba(var(--accent-rgb),.5)}
+/* tilt */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.card.tilt,.sk.tilt,.term.tilt{transition:transform .2s ease-out,border-color .25s,box-shadow .25s}
+/* sky: night mode */
+.sky,.sun,.rays,.blocks{transition:background 1s,box-shadow 1s,top 1s,opacity 1s,width 1s,height 1s,margin 1s}
+#skyPrev.night .sky{background:linear-gradient(180deg,#030716 0%,#0d1838 62%,#1b2752 78%,#0b1411 78.5%);animation:none}
+#skyPrev.night .sun{background:#eef2ff;box-shadow:0 0 34px 6px rgba(190,210,255,.45);top:32%;width:44px;height:44px;margin:-22px;animation:none}
+#skyPrev.night .rays{opacity:0}
+#skyPrev.night .blocks{background:repeating-linear-gradient(90deg,#0f2018 0 26px,#13281d 26px 52px);box-shadow:inset 0 6px 0 #1f3d22}
+.stars{position:absolute;inset:0 0 25% 0;opacity:0;transition:opacity 1.2s;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 28% 44%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 14%,#fff,transparent),radial-gradient(1px 1px at 63% 36%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 18%,#fff,transparent),radial-gradient(1px 1px at 90% 50%,#fff,transparent),radial-gradient(1px 1px at 8% 60%,#fff,transparent),radial-gradient(1px 1px at 55% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 70%,#fff,transparent)}
+#skyPrev.night .stars{opacity:.9;animation:twk 3s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.5}}
+/* magnetic buttons */
+.btn.mag{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s}
+/* console */
+.conbtn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:45;width:54px;height:54px;border-radius:16px;border:1px solid rgba(var(--accent-rgb),.45);background:rgba(var(--bg-rgb),.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--accent);font:600 1rem "IBM Plex Mono",monospace;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 24px rgba(var(--accent-rgb),.15);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,opacity .3s}
+.conbtn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 30px rgba(var(--accent-rgb),.35)}
+.con-open .conbtn{opacity:0;pointer-events:none}
+.con{position:fixed;right:1.2rem;bottom:1.2rem;z-index:46;width:min(460px,calc(100vw - 2.4rem));height:min(360px,62vh);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(var(--bg-rgb),.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(var(--accent-rgb),.08);font:.8rem/1.65 "IBM Plex Mono",monospace;opacity:0;visibility:hidden;transform:translateY(20px) scale(.97);transform-origin:bottom right;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.con.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.con .tbar button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer;padding:0 .2rem}
+.con .tbar button:hover{color:var(--text)}
+.cout{flex:1;overflow-y:auto;padding:.8rem 1rem;color:var(--muted);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cout div{white-space:pre-wrap;word-break:break-word}
+.cout .cmd{color:var(--text)}.cout .cmd::before{content:"$ ";color:var(--accent)}
+.cout b{color:var(--accent);font-weight:500}.cout .err{color:#ff8a7a}
+.cout a{color:var(--accent)}
+.cin{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-top:1px solid var(--line)}
+.cin label{color:var(--accent)}
+.cin input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--accent)}
+.cin input::placeholder{color:rgba(var(--muted-rgb),.5)}
+@media (max-width:600px){.conbtn{width:48px;height:48px;right:.9rem;bottom:.9rem}.con{right:.6rem;bottom:.6rem;width:calc(100vw - 1.2rem)}}
+</style>
+
 
 <style>
 /* ===== Polish layer: overrides the section styles above ===== */
@@ -482,41 +535,52 @@ function startHero(){if(started)return;started=true;document.documentElement.cla
   const step=()=>{const word=words[w];c+=del?-1:1;rot.textContent=word.slice(0,c);let d=del?45:85;
    if(!del&&c===word.length){del=true;d=1700}else if(del&&c===0){del=false;w=(w+1)%words.length;d=250}setTimeout(step,d)};setTimeout(step,2400)}}
 
-/* splash screen: once per visit, skip with Enter/Esc */
+/* loading screen: plays on every visit; waits for the page to finish loading; skip with Enter/Esc */
 const boot=$('#boot'),bootTxt=$('#bootTxt'),bootBar=$('#bootBar'),bootPct=$('#bootPct'),bootName=$('#bootName');
-const lines=['<b>drew@lpu-davao</b>:~$ ./portfolio --boot','loading modules ......... <span class="ok">ok</span>','checking antenna ........ <span class="ok">ok</span>','compiling shaders ....... <span class="ok">ok</span>','<b>welcome.</b>'];
+const lines=['<b>drew@lpu-davao</b>:~$ ./portfolio --boot','mounting /projects ........ <span class="ok">ok</span>','loading modules ........... <span class="ok">ok</span>','checking antenna .......... <span class="ok">ok</span>','compiling shaders ......... <span class="ok">ok</span>','calibrating wave field .... <span class="ok">ok</span>','<b>welcome.</b>'];
 const NAME='DREW BANTAN',GLY='!<>-_\\/[]{}=+*^?#01';
 let bootRaf=0,bootTimer=0;
-function endBoot(){cancelAnimationFrame(bootRaf);clearTimeout(bootTimer);if(boot.classList.contains('done'))return;boot.classList.add('done');try{sessionStorage.setItem('booted','1')}catch(e){}setTimeout(startHero,350)}
-function runBoot(){const DUR=2600;let t0,shown=0;
- const frame=t=>{t0??=t;const e=t-t0,p=Math.min(e/DUR,1),q=p<.5?2*p*p:1-(-2*p+2)**2/2;
+function endBoot(){cancelAnimationFrame(bootRaf);clearTimeout(bootTimer);if(boot.classList.contains('done'))return;boot.classList.add('done');try{sessionStorage.setItem('booted','1')}catch(e){}setTimeout(startHero,400)}
+function runBoot(){const DUR=1650,HOLD=150;let t0,shown=0;
+ const frame=t=>{t0??=t;let e=Math.max(0,t-t0-HOLD);if(!pageLoaded)e=Math.min(e,DUR*.9);const p=Math.min(e/DUR,1),q=p*.55+(p<.5?2*p*p:1-(-2*p+2)**2/2)*.45;
   bootPct.textContent=String(Math.round(q*100)).padStart(3,'0');bootBar.style.width=q*100+'%';
   const want=Math.min(lines.length,Math.floor(q*lines.length+.35));
   while(shown<want){const d=document.createElement('div');d.innerHTML=lines[shown++];bootTxt.appendChild(d)}
-  const r=Math.min(e/1300,1)*NAME.length;bootName.textContent=[...NAME].map((c,k)=>c===' '||k<r?c:(k<r+4?GLY[Math.random()*GLY.length|0]:' ')).join('');
-  if(p<1)bootRaf=requestAnimationFrame(frame);else bootTimer=setTimeout(endBoot,450)};
+  const r=Math.min(e/1100,1)*NAME.length;bootName.textContent=[...NAME].map((c,k)=>c===' '||k<r?c:(k<r+4?GLY[Math.random()*GLY.length|0]:' ')).join('');
+  if(p<1)bootRaf=requestAnimationFrame(frame);else{bootName.textContent=NAME;bootTimer=setTimeout(endBoot,200)}};
  bootRaf=requestAnimationFrame(frame)}
-let seen=false;try{seen=sessionStorage.getItem('booted')}catch(e){}
-if(reduce||seen){boot.classList.add('done');startHero()}else runBoot();
+let pageLoaded=document.readyState==='complete';addEventListener('load',()=>pageLoaded=true);
+runBoot();
 $('#skip').addEventListener('click',endBoot);
-addEventListener('keydown',e=>{if(!boot.classList.contains('done')&&(e.key==='Enter'||e.key==='Escape'))endBoot()});
+addEventListener('keydown',e=>{if(!boot.classList.contains('done')&&(e.key==='Enter'||e.key==='Escape'||e.key===' ')){e.preventDefault();endBoot()}});
 
 /* wave field: lines bend toward the pointer, pauses when off screen */
 const fc=$('#field'),fx=fc.getContext('2d');let FW,FH,ph=0,mx=.72,my=.4,onScreen=true;
 function fsize(){const d=devicePixelRatio||1;FW=fc.clientWidth;FH=fc.clientHeight;fc.width=FW*d;fc.height=FH*d;fx.setTransform(d,0,0,d,0,0)}
 fsize();addEventListener('resize',fsize);
 $('#home').addEventListener('pointermove',e=>{const r=fc.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+const rips=[];
+$('#home').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=fc.getBoundingClientRect();rips.push({x:e.clientX-r.left,y:e.clientY-r.top,a:0});if(rips.length>5)rips.shift()});
 function field(){fx.clearRect(0,0,FW,FH);const rows=26;
  for(let r=0;r<rows;r++){const y0=FH*.06+r*(FH*.84/rows),a=.12+.5*(1-Math.abs(r/rows-my));const major=r%5===0;
   fx.strokeStyle=major?`rgba(${col.accentRgb},${a})`:`rgba(${col.mutedRgb},${a*.35})`;fx.lineWidth=major?1.6:1;fx.beginPath();
-  for(let i=0;i<=FW;i+=8){const dx=i/FW-mx,dy=y0/FH-my,f=Math.exp(-(dx*dx+dy*dy)*14);const y=y0+Math.sin(i*.012+ph+r*.35)*(6+f*38);i?fx.lineTo(i,y):fx.moveTo(i,y)}fx.stroke()}}
+  for(let i=0;i<=FW;i+=8){const dx=i/FW-mx,dy=y0/FH-my,f=Math.exp(-(dx*dx+dy*dy)*14);let rp=0;for(const q of rips){const d=Math.hypot(i-q.x,y0-q.y);rp+=Math.sin(d*.05-q.a*.3)*34*Math.exp(-q.a/70)*Math.exp(-Math.abs(d-q.a*6)/70)}const y=y0+Math.sin(i*.012+ph+r*.35)*(6+f*38)+rp;i?fx.lineTo(i,y):fx.moveTo(i,y)}fx.stroke()}}
 field();
 new IntersectionObserver(es=>onScreen=es[0].isIntersecting).observe($('#home'));
-if(!reduce)(function loop(){if(onScreen){ph+=.025;field()}requestAnimationFrame(loop)})();
+if(!reduce)(function loop(){if(onScreen){ph+=.025;for(let k=rips.length-1;k>=0;k--)if(++rips[k].a>220)rips.splice(k,1);field()}requestAnimationFrame(loop)})();
 
 /* pointer effects */
 if(fine&&!reduce){
  $$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+ /* 3D tilt */
+ $$('.card,.sk,.term').forEach(c=>{const max=c.classList.contains('feat')?3:6;
+  c.addEventListener('mouseenter',()=>c.classList.add('tilt'));
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateX(${(-py*max).toFixed(2)}deg) rotateY(${(px*max).toFixed(2)}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform='';setTimeout(()=>c.classList.remove('tilt'),200)})});
+ /* magnetic buttons */
+ $$('.btn,.body a.more').forEach(b=>{b.classList.add('mag');
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('mouseleave',()=>b.style.transform='')});
 }
 
 /* canvas helpers */
@@ -528,18 +592,72 @@ const shuffle=()=>{arr=Array.from({length:14},(_,k)=>k+1).sort(()=>Math.random()
 function sortStep(){if(i>=arr.length-1){setTimeout(shuffle,1400);return}flash=-1;if(arr[j]>arr[j+1]){[arr[j],arr[j+1]]=[arr[j+1],arr[j]];flash=j}j++;if(j>=arr.length-1-i){j=0;i++}}
 function drawSort(){const [x,w,h]=fit(sc);x.clearRect(0,0,w,h);const n=arr.length,g=4,bw=(w-40-g*(n-1))/n;
  arr.forEach((v,k)=>{const bh=v/n*(h-50);const sorted=k>=n-i;x.fillStyle=sorted?col.ok:(k===j||k===j+1)?col.accent:col.line;if(k===flash||k===flash+1)x.fillStyle=col.copper;x.beginPath();x.roundRect(20+k*(bw+g),h-15-bh,bw,bh,3);x.fill()})}
-drawSort();if(!reduce)setInterval(()=>{sortStep();drawSort()},260);
+let sortFast=false,sortT=0;
+function sortLoop(){clearTimeout(sortT);sortStep();drawSort();sortT=setTimeout(sortLoop,sortFast?70:260)}
+drawSort();if(!reduce)sortLoop();
+sc.addEventListener('click',()=>{shuffle();flash=-1;drawSort()});
+sc.addEventListener('mouseenter',()=>sortFast=true);sc.addEventListener('mouseleave',()=>sortFast=false);
 
 /* jitter graph */
-const sg=$('#sigCv');let tt=0;
+const sg=$('#sigCv');let tt=0,ant=true,antK=1;
+sg.addEventListener('click',()=>{ant=!ant;if(reduce){antK=ant?1:0;drawSig()}});
+$('#skyPrev').addEventListener('click',e=>e.currentTarget.classList.toggle('night'));
 function drawSig(){const [x,w,h]=fit(sg);x.clearRect(0,0,w,h);const mid=w/2;
  x.strokeStyle=col.line;x.setLineDash([3,4]);x.beginPath();x.moveTo(mid,10);x.lineTo(mid,h-10);x.stroke();x.setLineDash([]);
  x.font='11px IBM Plex Mono, monospace';x.fillStyle=col.muted;x.fillText('before',14,h-12);x.fillText('after',mid+14,h-12);
- [[0,col.copper,22],[mid,col.accent,4]].forEach(([ox,col,amp])=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();
+ const aAmp=4+(1-antK)*18,aCol=antK>.5?col.accent:col.copper;
+ x.fillStyle=antK>.5?col.accent:col.copper;x.fillText('antenna: '+(ant?'ON':'OFF'),mid+14,22);
+ [[0,col.copper,22],[mid,aCol,aAmp]].forEach(([ox,col,amp])=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();
   for(let k=0;k<=mid-20;k+=4){const p=k+tt,n=Math.sin(p*.09)*.5+Math.sin(p*.23)*.3+Math.sin(p*.51+1)*.2;const y=h*.45+n*amp*(ox?1:1+Math.sin(p*.05)*.6);k?x.lineTo(ox+10+k,y):x.moveTo(ox+10+k,y)}x.stroke()});
- const bars=(ox,lvl,c)=>{for(let b=0;b<4;b++){x.fillStyle=b<lvl?c:col.line;x.fillRect(ox+b*8,h-20-(8+b*4),5,8+b*4)}};bars(mid-50,2,col.copper);bars(w-50,4,col.accent)}
-drawSig();if(!reduce)(function loop(){tt+=1.5;drawSig();requestAnimationFrame(loop)})();
+ const bars=(ox,lvl,c)=>{for(let b=0;b<4;b++){x.fillStyle=b<lvl?c:col.line;x.fillRect(ox+b*8,h-20-(8+b*4),5,8+b*4)}};bars(mid-50,2,col.copper);bars(w-50,antK>.5?4:2,aCol)}
+drawSig();if(!reduce)(function loop(){tt+=1.5;antK+=((ant?1:0)-antK)*.06;drawSig();requestAnimationFrame(loop)})();
 addEventListener('resize',()=>{drawSort();drawSig()});
+
+
+/* themes */
+const THEMES={
+ phosphor:{bg:'#070d09',panel:'#0e1711',line:'#1d3324',text:'#dcf5e1',muted:'#86a891',accent:'#7dff9a',copper:'#c7f464',ok:'#5ee0d0',deep:'#050906','on-accent':'#06140a','bg-rgb':'7,13,9','line-rgb':'29,51,36','accent-rgb':'125,255,154','muted-rgb':'134,168,145','ok-rgb':'94,224,208'},
+ amber:{bg:'#0d0a06',panel:'#17120b',line:'#33281a',text:'#f7ead6',muted:'#b09a7c',accent:'#ffb547',copper:'#ff7a45',ok:'#ffd98a',deep:'#080604','on-accent':'#1a0f02','bg-rgb':'13,10,6','line-rgb':'51,40,26','accent-rgb':'255,181,71','muted-rgb':'176,154,124','ok-rgb':'255,217,138'},
+ cyan:{bg:'#060b0f',panel:'#0c151c',line:'#1a2c38',text:'#dcf0f7',muted:'#86a2b0',accent:'#5ee8ff',copper:'#a78bfa',ok:'#7dffcf',deep:'#04080b','on-accent':'#02121a','bg-rgb':'6,11,15','line-rgb':'26,44,56','accent-rgb':'94,232,255','muted-rgb':'134,162,176','ok-rgb':'125,255,207'}};
+function setTheme(n){const t=THEMES[n];if(!t)return false;const st=document.documentElement.style;Object.entries(t).forEach(([k,v])=>st.setProperty('--'+k,v));
+ document.querySelector('meta[name=theme-color]').content=t.bg;readCol();drawSort();drawSig();if(reduce)field();try{localStorage.setItem('theme',n)}catch(e){}return true}
+try{const sv=localStorage.getItem('theme');if(sv&&sv!=='phosphor')setTheme(sv)}catch(e){}
+
+/* terminal console */
+const con=$('#con'),cout=$('#cout'),cinp=$('#cinp'),hist=[];let hi=0;
+const say=(h,c='')=>{const d=document.createElement('div');if(c)d.className=c;d.innerHTML=h;cout.appendChild(d);cout.scrollTop=cout.scrollHeight};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go=id=>{document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'})};
+const CMDS={
+ help:()=>say('commands:\n  <b>about</b> <b>skills</b> <b>projects</b> <b>contact</b>  jump to a section\n  <b>whoami</b>        who is drew?\n  <b>ls</b>            list sections\n  <b>github</b>        open my GitHub\n  <b>email</b>         copy my email\n  <b>theme</b> [name]  phosphor | amber | cyan\n  <b>date</b>          time in Davao\n  <b>boot</b>          replay the intro\n  <b>clear</b>         clear the screen\n  <b>exit</b>          close the terminal\n  …and maybe a secret or two.'),
+ whoami:()=>say('<b>Drew Bantan</b>\nSecond-year BS Computer Engineering student, LPU Davao.\nQA Lead on AlgoLens · writes GLSL shaders · tunes 5G antennas.\nStatus: open to internships.'),
+ ls:()=>say('about/  skills/  projects/  contact/'),
+ about:()=>{say('→ cd about/');go('about')},skills:()=>{say('→ cd skills/');go('skills')},projects:()=>{say('→ cd projects/');go('projects')},contact:()=>{say('→ cd contact/');go('contact')},
+ github:()=>{say('opening <a href="https://github.com/Tlrnce" target="_blank" rel="noopener">github.com/Tlrnce</a> …');window.open('https://github.com/Tlrnce','_blank','noopener')},
+ email:()=>{const m='drwjstnn@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>say('copied <b>'+m+'</b> to clipboard ✓'),()=>say('email: <b>'+m+'</b>'))},
+ theme:a=>{if(!a){say('usage: theme phosphor | amber | cyan');return}setTheme(a)?say('theme set to <b>'+esc(a)+'</b> ✓'):say('unknown theme: '+esc(a)+'. try phosphor, amber or cyan','err')},
+ date:()=>say(new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila',dateStyle:'full',timeStyle:'short'})+' (Davao)'),
+ boot:()=>{closeCon();scrollTo(0,0);location.reload()},
+ clear:()=>{cout.innerHTML=''},exit:()=>closeCon(),
+ sudo:a=>a.replace(/\s+/g,' ')==='hire drew'?(say('[sudo] permission granted ✓\nexcellent choice. redirecting to contact …'),setTimeout(()=>{closeCon();go('contact')},900)):say('nice try. you are not in the sudoers file. (hint: sudo hire drew)','err'),
+ hello:()=>say('hey there 👋 thanks for stopping by.'),hi:()=>CMDS.hello(),
+ matrix:()=>{say('wake up, neo…');document.body.animate([{filter:'hue-rotate(0deg)'},{filter:'hue-rotate(360deg)'}],{duration:1600})},
+ rm:()=>say('rm: permission denied. this portfolio is load-bearing.','err'),
+};
+function runCmd(raw){const line=raw.trim();if(!line)return;say(esc(line),'cmd');hist.push(line);hi=hist.length;
+ const [c,...rest]=line.split(/\s+/),f=CMDS[c.toLowerCase()];f?f(rest.join(' ').toLowerCase()):say('command not found: '+esc(c)+'. type <b>help</b>','err')}
+let greeted=false;
+function openCon(){con.classList.add('open');document.documentElement.classList.add('con-open');if(!greeted){greeted=true;say('<b>drew-os</b> v2.0 · type <b>help</b> to see what you can do');}setTimeout(()=>cinp.focus(),50)}
+function closeCon(){con.classList.remove('open');document.documentElement.classList.remove('con-open');cinp.blur()}
+$('#conBtn').addEventListener('click',openCon);$('#conX').addEventListener('click',closeCon);
+$('#cin').addEventListener('submit',e=>{e.preventDefault();runCmd(cinp.value);cinp.value=''});
+cinp.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'&&hi>0){cinp.value=hist[--hi];e.preventDefault()}
+ else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);cinp.value=hist[hi]||''}
+ else if(e.key==='Tab'){e.preventDefault();const v=cinp.value.toLowerCase(),m=Object.keys(CMDS).filter(k=>k.startsWith(v));if(m.length===1)cinp.value=m[0]+' ';else if(m.length&&v)say(m.join('  '))}
+ else if(e.key==='Escape')closeCon()});
+addEventListener('keydown',e=>{if(!boot.classList.contains('done'))return;const typing=/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+ if(!typing&&(e.key==='/'||e.key==='`')){e.preventDefault();con.classList.contains('open')?closeCon():openCon()}});
 
 /* copy */
 $('#copy').addEventListener('click',()=>{const m='drwjstnn@gmail.com';const done=s=>{$('#copied').textContent=s;setTimeout(()=>$('#copied').textContent='',2500)};
@@ -547,7 +665,7 @@ $('#copy').addEventListener('click',()=>{const m='drwjstnn@gmail.com';const done
 /* terminal caret cursor: mouse only, off with reduced motion */
 if(fine&&!reduce){
  const tc=$('#tc');document.documentElement.classList.add('caret-on');
- const label=el=>{const a=el&&el.closest('a,button');if(!a)return '';const h=a.getAttribute('href');return h&&h.startsWith('#')?h.slice(1):(a.textContent.trim().split(/\s+/).slice(0,2).join(' ').toLowerCase()||'open')};
+ const label=el=>{const dl=el&&el.closest('[data-l]');if(dl)return dl.dataset.l;const a=el&&el.closest('a,button');if(!a)return '';const h=a.getAttribute('href');return h&&h.startsWith('#')?h.slice(1):(a.textContent.trim().split(/\s+/).slice(0,2).join(' ').toLowerCase()||'open')};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tc.style.transform=`translate(${e.clientX}px,${e.clientY-9}px)`;const l=label(e.target);tc.classList.toggle('link',!!l);tc.dataset.l=l?l+' ↵':''},{passive:true});
  document.documentElement.addEventListener('mouseleave',()=>tc.style.transform='translate(-99px,-99px)');
 }
